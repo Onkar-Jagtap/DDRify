@@ -1,0 +1,98 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+  --color-primary: #4F8CFF;
+  --color-purple: #7C5CFF;
+  --color-danger: #FF6B6B;
+  --color-warning: #F6C177;
+  --color-subtext: #A0AEC0;
+}
+
+:root {
+  --bg-color: #0B0F1A;
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --card-border: rgba(255, 255, 255, 0.1);
+  --glass-highlight: rgba(255, 255, 255, 0.02);
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: #ffffff;
+  background-image: 
+    radial-gradient(circle at 15% 50%, rgba(79, 140, 255, 0.08) 0%, transparent 50%),
+    radial-gradient(circle at 85% 30%, rgba(124, 92, 255, 0.08) 0%, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Glassmorphism Utilities */
+.glass-panel {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--card-border);
+  box-shadow: inset 0 1px 0 var(--glass-highlight);
+}
+
+/* Custom Scrollbar for Dark Theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+@media print {
+  body {
+    background: none !important;
+    background-color: white !important;
+    color: black !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+
+  .glass-panel {
+    background: white !important;
+    border: 1px solid #ccc !important;
+    box-shadow: none !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    color: black !important;
+    page-break-inside: avoid;
+  }
+
+  ::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+.pdf-export-mode {
+  background-color: white !important;
+  color: black !important;
+  width: 210mm !important;
+  max-width: 210mm !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  font-size: 14px;
+}
+
+.pdf-export-mode .print-page-break {
+  page-break-before: always;
+  break-before: page;
+}
+.pdf-export-mode .print-page-break:first-child {
+  page-break-before: auto;
+  break-before: auto;
+}
